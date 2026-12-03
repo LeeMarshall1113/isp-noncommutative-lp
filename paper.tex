@@ -4,6 +4,7 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 \newcommand{\amp}{\mathrm{amp}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\id}{\mathrm{id}}
@@ -11,7 +12,7 @@
 
 \title[A transitive operator on noncommutative \(L^p\)]{A transitive operator on the noncommutative \(L^p\) spaces of the hyperfinite \(\mathrm{II}_\infty\) factor}
 \author{Lee Marshall}
-\date{2 December 2026 (v1); v1.1, draft}
+\date{2 December 2026 (v1.1)}
 
 \begin{document}
 
@@ -22,7 +23,9 @@ linear map on \(L^1(M)+M\) whose restriction to every \(L^p(M)\),
 \(1\le p<\infty\), is a quasinilpotent contraction with no nonzero proper
 closed invariant subspace. The construction uses a finite matrix step
 with estimates uniform over matrix amplifications, followed by a
-trace-preserving tower of corners.
+trace-preserving tower of corners. A mixed tower gives the same
+conclusion on \(L^p([0,1];S_p)\) and on
+\((\bigoplus_n L^p([0,1];S_p^n))_p\).
 \end{abstract}
 
 \maketitle
@@ -64,6 +67,14 @@ asks whether there is a projection \(e\in R\), \(0<e<1\), with
 \((1-e)ae=0\) for the constructed \(a\in R\). Theorem~\ref{thm:main}
 concerns closed invariant subspaces of an operator on the Banach
 spaces \(L^p(M)\).
+
+Section~\ref{sec:diffuse-type-I} adapts the tower to the diffuse
+type I algebras \(L^\infty[0,1]\bar\otimes B(\ell^2)\) and
+\(L^\infty[0,1]\bar\otimes\prod_n M_n\)
+(Theorem~\ref{thm:diffuse-type-I}), giving transitive
+quasinilpotent contractions on \(L^p([0,1];S_p)\) and on
+\((\bigoplus_n L^p([0,1];S_p^n))_p\), and on countable \(p\)-sums of
+the reached spaces (Corollary~\ref{cor:psums}).
 
 \section{The matrix step}
 
@@ -934,7 +945,7 @@ amplified norm at most \(\delta+\delta^2\), by pinching
 the interior diagonal or scalar slots. The remaining slots
 have zero symbols. Replacing \(S\) by \(x\) in \(G\) costs
 at most \(6L(t)\delta/12\) by \eqref{eq:polynomial} and
-\(\|y\|_{\amp}\le2\). Replacing \(y\) by \(y_0\) then costs
+\(\|y\|_{\amp}\le1+\delta\le2\). Replacing \(y\) by \(y_0\) then costs
 at most \(4L(t)\delta\), since \(\|y_0\|_{\amp}\le1\) and
 \(\|y^2-y_0^2\|_{\amp}\le3\delta\), and gives \(G_0\).
 Thus \(\|G-B\|_{\amp}\le10L(t)\delta\).
@@ -944,7 +955,7 @@ As \(\|B\|_{\amp}\le1\), dividing \(G\) by
 For scalar Reach, the first-slot formula gives
 \(\ord(v)\le d(d-1)\) when \(V^-v\ne0\), where
 \(\ord(v)\) is the first nonzero basis index. The vectors
-\(S^kv\), \(k\ge2\), span the basis tail starting at
+\(S^kv\), \(k\ge2\) (since \(I_1(S)\subset z^2\mathbb C[z]\)), span the basis tail starting at
 \(\ord(v)+2\). In the vector-space identification with
 \(\mathbb C[X,Y]/(X^d,Y^m)\) given by the basis, \(x,y\)
 act by multiplication by \(X,Y\). The last slot lies in
@@ -983,6 +994,7 @@ and a single compatible map on \(L^1(M,\tau)+M\) whose
 restriction to every \(L^p(M,\tau)\), \(1\le p<\infty\), is a
 transitive quasinilpotent contraction. For each fixed \(p\)
 the two tracial spaces are respectively linearly isometric to
+(the isometries, and hence the transported operators, depend on \(p\))
 \[
  L^p([0,1];S_p),\qquad
  \left(\bigoplus_{n\ge1} L^p([0,1];S_p^n)\right)_p ,
@@ -1018,7 +1030,7 @@ we use
 \]
 The unit traces are multiplied by \(D_k/2\) at scalar
 steps, by \(D_k\) at matrix-corner steps, and by \(D_k+n\)
-when \(M_n\) is introduced. Thus \(h_k\to\infty\).
+when \(M_n\) is introduced. Each factor is at least \(D_k/2\ge2\), so \(h_k\to\infty\).
 
 \emph{Measure and fibre models.}
 For each \(j\) let \(C_j\) be the product of the central
@@ -1130,7 +1142,8 @@ density, and taking the adjoint of the transpose extension
 gives the normal \(M\)-endpoint map. Testing against
 \(\mathcal A\) gives compatibility by Lemma~\ref{lem:separation},
 whose proof uses \(q_j\uparrow1\) and ultraweak density in
-each finite corner. Thus lifts are unital and multiplicative
+each finite corner. Neither proof uses that \(q_j\) is central,
+so both apply to the non-central corners of model (i). Thus lifts are unital and multiplicative
 at a fixed stage, and \(Q\) and \(Q\otimes\id_{B_j}\)
 have the same lift from their respective stages. Summing
 the successive differences of the lifts yields, as in
@@ -1190,7 +1203,7 @@ weight is half the probability assigned to \(s\). The
 second inequality is \(L^1\) contractivity of \(P_N\).
 
 Use sign \(-\) for \(\xi\) and \(+\) for \(\zeta\).
-Take the scalar step late enough that
+Take the scalar step \(n\ge i\) late enough that
 \(\eta_n(f)\le a_f/80\) and \(c_{2,j}\le a_f/2\) for both
 witnesses. By Markov's inequality the compressed error
 exceeds \(a_f/4\) on at most \(1/10\) of the paths for
@@ -1260,18 +1273,18 @@ projection, since prescribing the first \(b\) future scalar
 signs cuts the trace of the stage corner by \(2^{-b}\).
 Allowing all future signs gives
 \(q_jMq_j=A_j\bar\otimes L^\infty(\Omega_j,\mathbb P_j)\).
-A stage map acting pointwise there has essential norm equal
-to its norm on \(L^p\). To see the lower bound, test on the
+A stage map \(Q\otimes\id\) acting pointwise there, as an operator
+on \(L^p(q_jMq_j)\), has essential norm equal to its norm. To see the lower bound, test on the
 same stage vector tensored with normalized indicators of
 disjoint positive-measure tail sets, and take pairwise
 differences along a subsequence on which a compact map has
 Cauchy outputs. This observation is independent of the
 polynomial separation argument.
 
-\paragraph{Corollary.}
+\begin{corollary}\label{cor:psums}
 For fixed \(1\le p<\infty\), every nonempty finite or
 countable \(p\)-sum of the spaces in the displayed order
-below, or of isomorphic copies of them, is isomorphic to
+below, or of uniformly isomorphic copies of them, is isomorphic to
 its largest member and admits a transitive quasinilpotent
 operator.
 \[
@@ -1280,7 +1293,10 @@ operator.
  L^p([0,1];S_p),\qquad
  L^p(R\bar\otimes B(\ell^2)).
 \]
-Indeed, the first space is the \(n=1\) summand of the
+\end{corollary}
+
+\begin{proof}
+The first space is the \(n=1\) summand of the
 second. In the third space, partition \(\ell^2\) into
 orthogonal blocks of sizes \(1,2,\ldots\); block-diagonal
 inclusion and pinching give the complemented embedding
@@ -1313,14 +1329,20 @@ countable \(p\)-sum of that member by the coordinate
 embeddings, hence is absorbed. Conjugate the operator
 from \cite{Marshall}, Theorem~\ref{thm:diffuse-type-I},
 or Theorem~\ref{thm:main}, as appropriate.
+For copies of the spaces, the uniform bound on the
+isomorphism constants makes the countable \(p\)-sum of the copies
+isomorphic to the \(p\)-sum of the originals.
+\end{proof}
 
 \paragraph{Scope.}
 For \(1<p<\infty\), \(p\ne2\), the distinction of the two
 diffuse type I Banach-space types from
 \(L^p(R\bar\otimes B(\ell^2))\) rests on the classification
-of Haagerup, Rosenthal, and Sukochev \cite{HRS}.
-The author should verify the precise theorem and cases
-in that classification before asserting these distinctions.
+of Haagerup, Rosenthal, and Sukochev \cite{HRS}: in their
+list of the thirteen isomorphism types of \(L^p\) of a hyperfinite
+semifinite algebra with separable predual, \(L_p\otimes_pS_p\),
+\(L_p\otimes_pC_p\), and \(L_p(R)\otimes_pC_p\) are distinct entries,
+where \(C_p\) is the Schatten class and \(S_p=(\bigoplus_nS_p^n)_p\).
 At \(p=2\) all three spaces are separable infinite-dimensional
 Hilbert spaces. We are not aware of an earlier construction
 of a transitive operator on either of the two diffuse type I
@@ -1333,7 +1355,8 @@ The method is that of Claude (Anthropic) \cite{Anthropic} and of
 adaptation is ours. The construction, the proofs and the numerical
 checks were developed with the assistance of AI models (Claude,
 Anthropic; Codex, OpenAI), and the manuscript was checked by two
-independent AI-assisted referee reads; the author has reviewed the
+independent AI-assisted referee reads (and Section~\ref{sec:diffuse-type-I} by
+two further reads); the author has reviewed the
 final text and takes responsibility for it.
 
 \begin{thebibliography}{9}
