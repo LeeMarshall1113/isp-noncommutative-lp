@@ -11,7 +11,7 @@
 
 \title[A transitive operator on noncommutative \(L^p\)]{A transitive operator on the noncommutative \(L^p\) spaces of the hyperfinite \(\mathrm{II}_\infty\) factor}
 \author{Lee Marshall}
-\date{2 December 2026 (v1)}
+\date{2 December 2026 (v1); v1.1, draft}
 
 \begin{document}
 
@@ -786,6 +786,545 @@ each contain a complemented copy of \(\ell^2\), so each carries a
 transitive operator by factorization from the \(\ell^2\) counterexample
 \cite{Transfer}; the content here is one operator for all
 \(1\le p<\infty\).
+
+\section{Diffuse type I algebras}\label{sec:diffuse-type-I}
+
+Put \(\mathcal D=L^\infty([0,1])\). We use the amplified norm
+and the block notation of Section~2 for finite direct sums of
+matrix algebras with faithful traces. Thus, for
+\(\omega=\sum_i\lambda_i\Tr_{r_i}\), the amplified \(L^1\)
+endpoint uses \(\omega\otimes\Tr_s\) at amplification \(s\).
+This norm is finite. An entry extraction from summand \(i\)
+followed by an entry insertion into summand \(j\) has amplified
+operator-norm bound one and amplified \(L^1\) bound
+\(\lambda_j/\lambda_i\), by multiplication by row and column
+partial isometries. Such maps span the endomorphisms. Tensoring
+with the identity of a finite direct sum of matrix algebras
+does not increase the amplified norm. On each matrix summand
+this follows by including its size in the amplification, and
+the direct sum uses a maximum at \(L^\infty\) and a weighted
+sum at \(L^1\). Formula \eqref{eq:polynomial} applies with
+\(d=\dim_{\mathbb C}A\), since its proof uses only the cyclic
+basis and telescoping. Insertion of maps into orthogonal
+corners has amplified norm bounded by the maximum of their
+amplified norms, by compression and pinching. In this statement
+each corner may carry a scalar multiple of the original trace.
+
+\begin{lemma}[Three finite refinements]\label{lem:diffuse-step}
+Let \((A,t)\) be a block with trace \(\omega\), and suppose
+\(0<\delta\le1/2\) and \(\|t\|_{\amp}\le1-\delta\).
+There is \(D\ge2d+1\), where \(d=\dim_{\mathbb C}A\), such that
+each row below gives a block \((A',S)\). In the third row
+\(n\ge2\) is arbitrary. Write \(\mathrm{count}\) for counting
+trace on \(\mathbb C^D\).
+\[
+\begin{array}{c|c|c|c}
+ &A'&\omega'&\text{embedding}\\ \hline
+ \text{scalar}
+ &A\otimes\mathbb C^D&\frac12\omega\otimes\mathrm{count}
+ &a\mapsto a\otimes(e_0+e_{D-1})\\
+ \text{matrix corner}
+ &A\otimes M_D&\omega\otimes\Tr_D
+ &a\mapsto a\otimes E_{00}\\
+ \text{matrix introduction}
+ &A\otimes(\mathbb C^D\oplus M_n)
+ &\omega\otimes(\mathrm{count}\oplus\Tr_n)
+ &a\mapsto a\otimes e_0
+\end{array}
+\]
+All embeddings preserve trace. The two ends are the first and
+last scalar slots in the first and third rows, and \(E_{00}\)
+and \(E_{D-1,D-1}\) in the second row. Denote their extractions
+by \(V^-,V^+\). With \(x=t\otimes\id\),
+\[
+ \|S-x\|_{\amp}\le\delta/12,\qquad
+ \|S\|_{\amp}\le1-11\delta/12.
+\]
+For \(A_-,A_+\in\mathcal I_1(t)\) let \(B\) apply these maps
+at the two ends and vanish on the other slots. There is
+\(C\in\mathcal I_1(S)\) with
+\begin{equation}\label{eq:diffuse-split}
+ \|C-B\|_{\amp}\le20L(t)\delta.
+\end{equation}
+The insertion at either one-ended refinement uses
+\((A_-,A_+)=(Q,0)\).
+
+At a scalar refinement set \(h=\omega(1)\), \(h'=\omega'(1)\),
+\(c_1=5\max(1,h')\), and \(c_2=(2\max(1,h))^{-1}\). Put
+\[
+ \Sigma=\{(v,w)\in(A')^2:
+ \|v\|_{1,\omega'},\|w\|_{1,\omega'}\le2c_1,\quad
+ \|V^-v\|_{1,\omega},\|V^+w\|_{1,\omega}\ge c_2\}.
+\]
+Then \(\Sigma\) is nonempty and compact, and
+\begin{equation}\label{eq:diffuse-reach}
+ \kappa=\min_{(v,w)\in\Sigma}
+ \max_{Q\in\mathcal I_1(S)}
+ \operatorname{Re}\omega'(w^*Qv)>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the padded symbols \(u_i\) of \eqref{eq:padding}.
+Order the slots as \(e_0,\ldots,e_{D-1}\) in the scalar case
+and as the row-major matrix units in the matrix-corner case.
+For matrix introduction order them as \(e_0\), the row-major
+matrix units of \(M_n\), then \(e_1,\ldots,e_{D-1}\).
+There are respectively \(m=D,D^2,D+n^2\) slots. Use symbols
+\(u_i\) on the scalar slots or, in the matrix-corner case,
+on the diagonal matrix slots in order. All other symbols
+are zero. Denote the symbol multiplier by \(U\) and the
+forward shift by \(H\), with terminal value zero. Pinching
+gives \(\|U\|_{\amp}\le1\), and replacing both end symbols
+by zero gives a multiplier of norm at most \(\delta\).
+
+The scalar shift has amplified norm at most one. In matrix
+size \(r\) the row-major shift is
+\[
+ Z\longmapsto ZJ^*+JZE_{r-1,0},\qquad
+ J=\sum_{i=0}^{r-2}E_{i+1,i},
+\]
+so its amplified norm is at most two. In the introduction
+row the internal matrix shift therefore costs at most two,
+the internal scalar shift at most one, and the transfers
+\(e_0\mapsto E_{00}\) and \(E_{n-1,n-1}\mapsto e_1\) at
+most one each. The transfers are corner identifications
+after compression and preserve the corner trace. Thus the
+amplified shift bound in that row is five.
+
+Let \(c\) be respectively \(1,2,5\), put \(\rho=\delta/c\),
+and set \(y=xU+\rho H\), \(y_0=xU\). Then \(y\) commutes with
+\(x\), \(\|y-y_0\|_{\amp}\le\delta\), and
+\(\|y\|_{\amp}\le1+\delta\). If \(\mu_b\) is the symbol in
+slot \(b\), then \(y-\mu_bx\) carries the subspace with slots
+below \(b\) zero into the subspace with slots below \(b+1\)
+zero. Hence \(\prod_{b=0}^{m-1}(y-\mu_bx)=0\). The padding
+kills the terms of degree \(1,\ldots,d-1\) in \(x\), and
+\(x^d=0\) kills the rest, so \(y^m=0\).
+
+Write \(b_0\) for the first slot vector. As in
+Lemma~\ref{lem:basis}, the vectors
+\[
+ f_{a+db}=x^ay^b(v_0\otimes b_0),\qquad 0\le a<d,\quad 0\le b<m,
+\]
+form a basis. Indeed, their top slot \(b\) has value
+\(\rho^bt^av_0\), and their first slot has value
+\((-1)^bt^{a+b}v_0\). Taking the largest \(b\) in a relation
+proves independence. Let \(Kf_{d-1+db}=f_{d(b+1)}\) for
+\(b<m-1\), with \(K=0\) on the other basis vectors. Choose
+\(\varepsilon>0\) with \(\|\varepsilon K\|_{\amp}\le\delta/12\).
+Then \(S=x+\varepsilon K\) is a cyclic weighted shift,
+with weights one inside a group of \(d\) and \(\varepsilon\)
+between groups. Its \(d\)-th power is \(\varepsilon y\),
+including on the last group where both maps vanish. This also
+gives the stated bounds on \(S\) and \(S-x\).
+
+For Split let \(a_\pm\) be the representatives of \(A_\pm\)
+of degree below \(d\), and set \(\alpha=(a_+-a_-)/2\),
+\(\beta=(a_++a_-)/2\). Both \(\alpha(t)\) and \(\beta(t)\)
+belong to \(\mathcal I_1(t)\). Define
+\[
+ G=y(\alpha/z)(S)+y^2(\beta/z^2)(S),\qquad
+ G_0=U\alpha(x)+U^2\beta(x).
+\]
+By \(S^d=\varepsilon y\) we have \(G\in\mathcal I(S)\)
+(the case \(d=1\) has \(\alpha=\beta=0\)). The map \(G_0\)
+equals \(B\) at the ends. Its difference from \(B\) has
+amplified norm at most \(\delta+\delta^2\), by pinching
+the interior diagonal or scalar slots. The remaining slots
+have zero symbols. Replacing \(S\) by \(x\) in \(G\) costs
+at most \(6L(t)\delta/12\) by \eqref{eq:polynomial} and
+\(\|y\|_{\amp}\le2\). Replacing \(y\) by \(y_0\) then costs
+at most \(4L(t)\delta\), since \(\|y_0\|_{\amp}\le1\) and
+\(\|y^2-y_0^2\|_{\amp}\le3\delta\), and gives \(G_0\).
+Thus \(\|G-B\|_{\amp}\le10L(t)\delta\).
+As \(\|B\|_{\amp}\le1\), dividing \(G\) by
+\(\max(1,\|G\|_{\amp})\) proves \eqref{eq:diffuse-split}.
+
+For scalar Reach, the first-slot formula gives
+\(\ord(v)\le d(d-1)\) when \(V^-v\ne0\), where
+\(\ord(v)\) is the first nonzero basis index. The vectors
+\(S^kv\), \(k\ge2\), span the basis tail starting at
+\(\ord(v)+2\). In the vector-space identification with
+\(\mathbb C[X,Y]/(X^d,Y^m)\) given by the basis, \(x,y\)
+act by multiplication by \(X,Y\). The last slot lies in
+\(\ker(y-x)\). The cokernel of multiplication by \(Y-X\)
+has dimension \(d\), and its kernel is spanned by
+\[
+ X^a\sum_{i=0}^{d-1}X^iY^{m-1-i},\qquad 0\le a<d.
+\]
+Multiplication telescopes to zero, and the coefficients at
+\(Y^{m-1}\) prove independence. Since the last slot itself
+has dimension \(d\), these vectors span it. Their nonzero
+terms have basis index at least
+\(d(m-1)-(d-1)^2\ge d(d-1)+2\), using \(m=D\ge2d+1\).
+The last slot is therefore contained in the displayed
+basis tail. The last-slot vector with value \(V^+w\)
+pairs with \(w\) to give
+\(\tfrac12\omega((V^+w)^*V^+w)>0\) when \(V^+w\ne0\).
+Thus a scalar multiple of some \(S^kv\), \(k\ge2\),
+gives a positive real pairing, with the scalar chosen so
+that the corresponding polynomial map belongs to
+\(\mathcal I_1(S)\). End-supported vectors with extracted
+\(L^1\) norm \(c_2\) belong to \(\Sigma\), since their
+\(L^1(\omega')\) norms are \(c_2/2\). Compactness of \(\Sigma\)
+and of \(\mathcal I_1(S)\) now gives \eqref{eq:diffuse-reach}.
+\end{proof}
+
+\begin{theorem}\label{thm:diffuse-type-I}
+For each of the algebras
+\[
+ \text{\rm(i)}\quad\mathcal D\bar\otimes B(\ell^2),
+ \qquad
+ \text{\rm(ii)}\quad\mathcal D\bar\otimes\prod_{n\ge1}M_n
+\]
+there is a faithful normal semifinite tracial model \((M,\tau)\)
+and a single compatible map on \(L^1(M,\tau)+M\) whose
+restriction to every \(L^p(M,\tau)\), \(1\le p<\infty\), is a
+transitive quasinilpotent contraction. For each fixed \(p\)
+the two tracial spaces are respectively linearly isometric to
+\[
+ L^p([0,1];S_p),\qquad
+ \left(\bigoplus_{n\ge1} L^p([0,1];S_p^n)\right)_p ,
+\]
+where \(S_p^n=L^p(M_n,\Tr_n)\).
+\end{theorem}
+
+\begin{proof}
+Start with \(A_0=\mathbb C\), \(\omega_0(1)=1\), and \(T_0=0\).
+Use the scalar refinement at even steps \(k\to k+1\).
+At odd steps use a matrix corner in (i), and matrix introduction
+in (ii), introducing \(M_2,M_3,\ldots\) in order. Write
+\(A_{k+1}=A_k\otimes B_k\), \(d_k=\dim_{\mathbb C}A_k\),
+and \(h_k=\omega_k(1)\). In the spirit of \eqref{eq:schedule},
+choose \(\delta_{k+1}\) before applying
+Lemma~\ref{lem:diffuse-step} by the requirements
+\begin{align*}
+ &0<\delta_{k+1}\le2^{-k-1},\qquad
+ \delta_{k+1}\le\delta_k/2\quad(k\ge1),\\
+ &\gamma_k:=20L(T_k)\delta_{k+1}
+ \le 2^{-k-3}\min\bigl(\{1\}\cup
+       \{\kappa_j:1\le j\le k,\ j-1\text{ even}\}\bigr),\\
+ &2d_k\delta_{k+1}\le 2^{-kd_k}.
+\end{align*}
+Here \(\kappa_j\) is the Reach constant for the completed
+step \(j-1\to j\). The preceding step bound and halving
+give \(\|T_k\|_{\amp}\le1-\delta_{k+1}\), so the construction
+continues with \(T_{k+1}=S\). At the scalar step \(n\to j=n+1\)
+we use
+\[
+ c_{1,j}=5\max(1,h_j),\qquad
+ c_{2,j}=\frac1{2\max(1,h_n)}.
+\]
+The unit traces are multiplied by \(D_k/2\) at scalar
+steps, by \(D_k\) at matrix-corner steps, and by \(D_k+n\)
+when \(M_n\) is introduced. Thus \(h_k\to\infty\).
+
+\emph{Measure and fibre models.}
+For each \(j\) let \(C_j\) be the product of the central
+alphabets of \(B_k\) for \(k<j\). An ordinary scalar factor
+has \(D_k\) letters. A matrix corner has a singleton
+alphabet. An introduction factor has its \(D_k\) scalar
+letters and one matrix letter. Let \(\Omega_j\) be the fair
+Bernoulli product of the two retained signs at even steps
+\(k\ge j\), with probability \(\mathbb P_j\), and let \(b_j\)
+count the even steps \(k<j\). Put
+\[
+ X_j=C_j\times\Omega_j,\qquad
+ \mu_j=2^{-b_j}\,\mathrm{counting}_{C_j}\otimes\mathbb P_j.
+\]
+At a scalar step read the next sign as the corresponding
+letter of the enlarged alphabet. At a matrix corner the
+central space is unchanged. At matrix introduction the old
+space enters on the letter \(e_0\). These inclusions preserve
+measure, since each sign read at a scalar step has probability
+\(1/2\) and each introduction letter has central weight one.
+The increasing union \((X,\mu)\) is standard, diffuse and
+\(\sigma\)-finite. Indeed, it is a countable disjoint union of
+successive differences of the \(X_j\), each with a standard
+measure inherited from a space with an infinite fair-sign tail.
+
+In (i), let \(H_j\) be the tensor product of the matrix
+Hilbert spaces through stage \(j\). At a matrix step embed
+\(\xi\mapsto\xi\otimes e_0\), where here \(e_0\) is the first
+Hilbert space basis vector. At a scalar step \(H_j\) is
+unchanged. The completion \(H\) of the union is separable and
+infinite dimensional. Write \(F_j\) for the projection onto
+\(H_j\). Realize \(A_j\) by \(B(H_j)\)-valued functions
+constant on the tail coordinate, extended by zero off \(X_j\)
+and \(H_j\). Its unit is \(q_j=\mathbf1_{X_j}\otimes F_j\),
+and \(q_j\uparrow1\) in \(L^\infty(X,\mu)\bar\otimes B(H)\).
+
+In (ii), let \(r(x)\) be the product of the sizes of the
+matrix letters of \(x\), with empty product one. For
+\(x\in X_j\) this product is determined by \(C_j\), because all
+future introductions on \(X_j\) retain \(e_0\). The matrix
+tensor products along a finite word give \(M_{r(x)}\).
+Thus \(A_j\) consists of fields of these matrices, constant
+on the tail coordinate of \(X_j\) and extended by zero
+elsewhere. Its unit is the central projection
+\(q_j=\mathbf1_{X_j}\uparrow1\) in
+\(\int_X^\oplus M_{r(x)}\,d\mu(x)\). Each
+\(X^{(n)}=\{x:r(x)=n\}\) has positive measure. For \(n\ge2\)
+choose exactly the \(M_n\) letter and retain the scalar \(e_0\)
+at all other introductions. For \(n=1\) retain \(e_0\) at
+every introduction. Grouping by the \(X^{(n)}\) identifies
+the algebra with
+\(\mathcal D\bar\otimes\prod_{n\ge1}M_n\), since each rank set
+is standard, diffuse and \(\sigma\)-finite, and has an
+equivalent diffuse probability measure.
+
+In both models use the trace
+\(\tau(a)=\int_X\Tr(a(x))\,d\mu(x)\) for \(a\ge0\).
+It restricts to \(\omega_j\) and is faithful and normal.
+Semifiniteness follows from \(q_j\uparrow1\), \(\tau(q_j)<\infty\),
+and the approximation \(a^{1/2}q_ja^{1/2}\uparrow a\) for
+\(a\in M_+\). For \(N\ge j\), \(q_jA_Nq_j\) consists of the
+stage-\(j\) matrix fields whose scalar coordinates may also
+depend on the retained signs through stage \(N\). The
+matrix factors added after stage \(j\) compress to the
+retained rank-one or scalar slot. These cylinder algebras
+are ultraweakly dense in \(q_jMq_j\), by averaging bounded
+fields on finite cylinder partitions. Since \(q_j\uparrow1\),
+the algebraic union \(\mathcal A=\bigcup_j A_j\) generates \(M\).
+
+For \(1\le p<\infty\) the trace formula gives the Bochner norm
+in (i) and the \(p\)-sum of the Bochner norms over \(X^{(n)}\)
+in (ii). The identifications are onto. On the tracial side,
+finite-corner compression followed by bounded approximation
+on cylinders is dense in \(L^p\). For the compression step
+one can first approximate by bounded elements of finite trace
+support, and for the cylinder step use the finite trace in
+each corner. On the field side truncate to \(X_j\), compress
+to \(H_j\) in (i), and approximate the resulting finite
+matrix fields by cylinder simple functions. These operations
+converge in the field \(L^p\) norm by the scalar simple-function
+approximation and finite-rank compression in \(S_p(H)\).
+In (i) choose an equivalent probability measure \(\lambda\)
+on \(X\), and in (ii) choose one \(\lambda_n\) on each
+\(X^{(n)}\). For \(g=d\mu/d\lambda\), or
+\(g_n=d(\mu|_{X^{(n)}})/d\lambda_n\), multiplication by
+\(g^{1/p}\), or \(g_n^{1/p}\) coordinatewise, gives the
+onto isometry for the changed measure. The standard diffuse
+probability identifications with \([0,1]\), and a unitary
+\(H\simeq\ell^2\) in (i), give the asserted spaces. The
+operator there is obtained by conjugation for each fixed \(p\).
+
+\emph{Expectations and lifts.}
+Let \(P_j\) be compression by \(q_j\) followed by the
+trace-preserving expectation onto \(A_j\), given in its
+corner by averaging the scalar tail. It is contractive by
+\eqref{eq:interpolation}, preserves the pairing against
+\(A_j\), and is \(A_j\)-bimodular. In particular,
+\(P_N P_j=P_j\) and \(q_iP_N(f)q_i=P_N(q_ifq_i)\) for
+\(i,j\le N\), as in \eqref{eq:expectation-pairing}
+and \eqref{eq:expectation-corners}. Density gives
+\(P_N f\to f\) in \(L^r\) for \(r<\infty\).
+
+The proof of Lemma~\ref{lem:lift} applies with
+\(\bigotimes_{k=j}^{N-1}B_k\) as the tensor factor. Indeed,
+\(Q\otimes\id\) and its bilinear trace transpose
+\(Q^\sharp\otimes\id\) respect each embedding and have the
+required amplified endpoint bounds. They extend by \(L^1\)
+density, and taking the adjoint of the transpose extension
+gives the normal \(M\)-endpoint map. Testing against
+\(\mathcal A\) gives compatibility by Lemma~\ref{lem:separation},
+whose proof uses \(q_j\uparrow1\) and ultraweak density in
+each finite corner. Thus lifts are unital and multiplicative
+at a fixed stage, and \(Q\) and \(Q\otimes\id_{B_j}\)
+have the same lift from their respective stages. Summing
+the successive differences of the lifts yields, as in
+\eqref{eq:tower-limit},
+\begin{equation}\label{eq:diffuse-limit}
+ T=\lim_j\widehat T_j,\qquad
+ \|T-\widehat T_j\|_{r\to r}\le\delta_{j+1}/6
+ \quad(1\le r\le\infty).
+\end{equation}
+The endpoint limits agree on the intersection by the same
+pairing test, and interpolation gives a contraction on
+each \(L^r\).
+
+\emph{Polynomial separation.}
+Fix \(1\le p<\infty\). If a nonzero proper closed invariant
+subspace exists, choose a unit vector \(\xi\) in it and a
+unit annihilator \(\zeta\in L^{p'}(M)\), with \(p'=\infty\)
+when \(p=1\). Then
+\(\langle\pi(T)\xi,\zeta\rangle=0\) for every polynomial
+\(\pi\), where \(\langle v,w\rangle=\tau(w^*v)\).
+
+A retained path \(s\) from stage \(j\) to \(N\) chooses one
+of two ends at every scalar step and the first end at every
+other step. These paths give orthogonal corners, each with
+trace \(2^{-(b_N-b_j)}\omega_j\). Give the paths the uniform
+probability and write \(V^s\) for their extractions. Pinching
+gives the counterparts of \eqref{eq:fiber-norm}
+and \eqref{eq:fiber-pairing},
+\[
+ \mathbb E_s\|V^sz\|_{r,\omega_j}^r\le\|z\|_{r,\omega_N}^r
+ \quad(1\le r<\infty),\qquad
+ \max_s\|V^sz\|_\infty\le\|z\|_\infty.
+\]
+If \(B\) applies \(Q_s\) in each path corner and vanishes on
+the remainder, its pairing is the average of
+\(\langle Q_sV^sv,V^sw\rangle_{\omega_j}\), and
+\(\|B\|_{\amp}\le\max_s\|Q_s\|_{\amp}\).
+
+Choose one \(i\) such that \(a_f=\|q_ifq_i\|_1>0\) for both
+\(f=\xi,\zeta\), using Lemma~\ref{lem:separation}. The
+compressions are in \(L^1\) by H\"older in the finite corner.
+For \(n\ge i\) let
+\(\eta_n(f)=\|q_i(f-P_nf)q_i\|_1\), which tends to zero by
+bimodularity and \(L^1\) convergence on \(q_ifq_i\).
+At a scalar step \(n\to j=n+1\) write \(f_s=V^sP_Nf\)
+for \(N\ge j\). Prescribing the sign \(\sigma\) at that step
+gives
+\[
+ \mathbb E_s\|q_i(V^\sigma f_s-P_nf)q_i\|_{1,\omega_n}
+ \le 2\|q_i(P_Nf-P_nf)q_i\|_{1,\omega_N}
+ \le 2\eta_n(f).
+\]
+For the first inequality pinch the compressed difference
+along paths \((\sigma,s)\). On each such path \(q_i\) and
+\(P_nf\) extract to their stage-\(n\) values, and the path
+weight is half the probability assigned to \(s\). The
+second inequality is \(L^1\) contractivity of \(P_N\).
+
+Use sign \(-\) for \(\xi\) and \(+\) for \(\zeta\).
+Take the scalar step late enough that
+\(\eta_n(f)\le a_f/80\) and \(c_{2,j}\le a_f/2\) for both
+witnesses. By Markov's inequality the compressed error
+exceeds \(a_f/4\) on at most \(1/10\) of the paths for
+each witness. On the other paths the corresponding end
+extraction has \(L^1(\omega_n)\) norm at least
+\(a_f-\eta_n(f)-a_f/4\ge c_{2,j}\).
+For a unit \(L^r\) witness the path bound and H\"older give
+\(\mathbb E_s\|f_s\|_{1,\omega_j}\le h_j^{1-1/r}\), also
+for \(r=\infty\) by the maximum bound. Hence the upper
+test \(\|f_s\|_{1,\omega_j}\le2c_{1,j}\) fails on at most
+\(1/10\) of the paths for each witness. Consequently
+\((V^sP_N\xi,V^sP_N\zeta)\in\Sigma_j\) on at least \(3/5\)
+of the paths, uniformly in \(N\ge j\).
+
+For path maps \(Q_s\in\mathcal I_1(T_j)\), the induction
+of Lemma~\ref{lem:iterated-split} gives
+\[
+ C\in\mathcal I_1(T_N),\qquad
+ \|C-B\|_{\amp}\le\sum_{k=j}^{N-1}\gamma_k .
+\]
+At a last scalar step apply induction to each of the two
+groups indexed by the last sign and insert the two
+approximants at the ends. At either one-ended step there
+is one group, with its approximant inserted at the first
+end and zero at the last. Pinching bounds the insertion
+error by the maximum of the errors of the groups, and
+\eqref{eq:diffuse-split} adds at most \(\gamma_{N-1}\).
+The empty path gives the base case.
+
+With \(j\) now fixed, set \(\kappa=\kappa_j\), and choose
+\(N>j\) with \(\|\xi-P_N\xi\|_p\le\kappa/8\).
+Put \(v=P_N\xi\), \(w=P_N\zeta\). Use \eqref{eq:diffuse-reach}
+to choose \(Q_s\) giving real pairing at least \(\kappa\)
+on each good path, and use zero on the others. Thus
+\(\operatorname{Re}\langle Bv,w\rangle_{\omega_N}\ge3\kappa/5\).
+Write the iterated Split approximant as \(C=\pi(T_N)\)
+with \(\pi\in z^2\mathbb C[z]\) of degree below \(d_N\).
+The schedule gives \(\|C-B\|_{\amp}\le2^{-j-2}\kappa\).
+By \eqref{eq:polynomial} and \eqref{eq:diffuse-limit},
+\[
+ \|\pi(T)-\pi(\widehat T_N)\|_{p\to p}
+ \le L(T_N)\delta_{N+1}/6
+ =\gamma_N/120\le 2^{-N-3}\kappa/120.
+\]
+The lift \(\pi(\widehat T_N)=\widehat C\) is contractive.
+Pairing its action on \(v\) against \(\zeta\) gives
+\(\langle Cv,w\rangle_{\omega_N}\) by the pairing property
+of \(P_N\). Applying it to \(\xi-v\) costs at most
+\(\kappa/8\). We obtain
+\[
+ \operatorname{Re}\langle\pi(T)\xi,\zeta\rangle
+ \ge\kappa(3/5-2^{-j-2}-1/8-2^{-N-3}/120)>0,
+\]
+a contradiction. The local convergence of the dual witness
+used only its finite \(L^1\) compressions, so the argument
+includes \(p=1\).
+
+Finally, \(\widehat T_j^{\,d_j}=0\) by multiplicativity.
+Telescoping powers gives
+\(\|T^{d_j}\|_{p\to p}\le d_j\delta_{j+1}/6\le2^{-jd_j}\).
+The spectral radius formula gives quasinilpotence.
+\end{proof}
+
+\paragraph{Retained tails.}
+In either model a single infinite retained path has zero
+projection, since prescribing the first \(b\) future scalar
+signs cuts the trace of the stage corner by \(2^{-b}\).
+Allowing all future signs gives
+\(q_jMq_j=A_j\bar\otimes L^\infty(\Omega_j,\mathbb P_j)\).
+A stage map acting pointwise there has essential norm equal
+to its norm on \(L^p\). To see the lower bound, test on the
+same stage vector tensored with normalized indicators of
+disjoint positive-measure tail sets, and take pairwise
+differences along a subsequence on which a compact map has
+Cauchy outputs. This observation is independent of the
+polynomial separation argument.
+
+\paragraph{Corollary.}
+For fixed \(1\le p<\infty\), every nonempty finite or
+countable \(p\)-sum of the spaces in the displayed order
+below, or of isomorphic copies of them, is isomorphic to
+its largest member and admits a transitive quasinilpotent
+operator.
+\[
+ L^p[0,1],\qquad
+ \left(\bigoplus_{n\ge1}L^p([0,1];S_p^n)\right)_p,\qquad
+ L^p([0,1];S_p),\qquad
+ L^p(R\bar\otimes B(\ell^2)).
+\]
+Indeed, the first space is the \(n=1\) summand of the
+second. In the third space, partition \(\ell^2\) into
+orthogonal blocks of sizes \(1,2,\ldots\); block-diagonal
+inclusion and pinching give the complemented embedding
+of the second space. Countable pinching is contractive
+by the finite pinching estimate and the \(p\)-sum formula
+for the blocks. A trace-preserving expectation from \(R\)
+onto a diffuse abelian subalgebra, tensored with the
+identity of \(B(\ell^2)\), gives the complemented embedding
+of the third space in the fourth.
+
+The first three spaces are isometric to their countable
+\(p\)-sums by splitting \([0,1]\) into positive-measure
+intervals and rescaling; for the second space use the
+\(p\)-sum norm to commute the two countable sums.
+For the fourth space use countably many orthogonal
+infinite-rank corners in \(B(\ell^2)\) and countable
+pinching to complementably embed its countable \(p\)-sum
+in itself. The reverse embedding is a single summand.
+Pe{\l}czy\'nski decomposition applies: if
+\(E\simeq\ell^p(E)\) and \(F\) is complemented in \(E\),
+writing \(E\simeq F\oplus_p G\) and reindexing
+\(\ell^p(F)\) gives \(E\simeq E\oplus_p F\).
+If \(E\) and \(F\) complementably embed in each other,
+write \(F\simeq E\oplus_p U\); then \(U\) is complemented
+in \(E\), so absorption gives \(F\simeq E\). This proves
+the countable-sum identity for the fourth space. In any
+of the stated sums, separate one copy of the largest
+member. The remaining sum is complemented in the
+countable \(p\)-sum of that member by the coordinate
+embeddings, hence is absorbed. Conjugate the operator
+from \cite{Marshall}, Theorem~\ref{thm:diffuse-type-I},
+or Theorem~\ref{thm:main}, as appropriate.
+
+\paragraph{Scope.}
+For \(1<p<\infty\), \(p\ne2\), the distinction of the two
+diffuse type I Banach-space types from
+\(L^p(R\bar\otimes B(\ell^2))\) rests on the classification
+of Haagerup, Rosenthal, and Sukochev \cite{HRS}.
+The author should verify the precise theorem and cases
+in that classification before asserting these distinctions.
+At \(p=2\) all three spaces are separable infinite-dimensional
+Hilbert spaces. We are not aware of an earlier construction
+of a transitive operator on either of the two diffuse type I
+spaces for \(p\ne2\).
 
 \section*{Acknowledgements}
 
