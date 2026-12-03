@@ -1,0 +1,818 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\amp}{\mathrm{amp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[A transitive operator on noncommutative \(L^p\)]{A transitive operator on the noncommutative \(L^p\) spaces of the hyperfinite \(\mathrm{II}_\infty\) factor}
+\author{Lee Marshall}
+\date{2 December 2026 (v1)}
+
+\begin{document}
+
+\begin{abstract}
+Let \(M\) be the hyperfinite \(\mathrm{II}_\infty\) factor with separable
+predual and a faithful normal semifinite trace. We construct a single
+linear map on \(L^1(M)+M\) whose restriction to every \(L^p(M)\),
+\(1\le p<\infty\), is a quasinilpotent contraction with no nonzero proper
+closed invariant subspace. The construction uses a finite matrix step
+with estimates uniform over matrix amplifications, followed by a
+trace-preserving tower of corners.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+We call a bounded operator transitive if its only closed invariant
+subspaces are zero and the whole space. All spaces and operators in
+this paper are complex.
+
+\begin{theorem}\label{thm:main}
+Let \(R\) be the separably acting hyperfinite \(\mathrm{II}_1\) factor,
+and equip \(M=R\bar\otimes B(\ell^2)\) with the product trace.
+There is a linear map on \(L^1(M)+M\) whose restriction to \(L^p(M)\)
+is a transitive quasinilpotent contraction for every \(1\le p<\infty\).
+\end{theorem}
+
+The method is that of Claude (Anthropic) for \(\ell^2\)
+\cite{Anthropic} and of the commutative construction in \cite{Marshall},
+which this note follows. We use the schedule \(\mathrm{(C1)}\)--\(\mathrm{(C3)}\)
+and the Fibers, Splitting, and Limit arguments of \cite{Marshall}.
+The new ingredients are the matrix step, with padded multipliers,
+Split in the amplified norm, and Reach, and the semifinite corner
+tower. The tower preserves the trace under the embeddings and lets
+us use finite compressions of the dual witness at \(p=1\).
+
+The related preprint \cite{OpenAI} constructs an operator in the
+hyperfinite \(\mathrm{II}_1\) factor with no nontrivial invariant
+projection in that factor. In the representation on \(L^2(R)\), this
+asks whether there is a projection \(e\in R\), \(0<e<1\), with
+\((1-e)ae=0\) for the constructed \(a\in R\). Theorem~\ref{thm:main}
+concerns closed invariant subspaces of an operator on the Banach
+spaces \(L^p(M)\).
+
+\section{The matrix step}
+
+For a linear map \(Q\) on a full matrix algebra let
+\[
+ \|Q\|_{\amp}
+ =\sup_{r\ge1}\max\left\{
+ \|Q\otimes\id_{M_r}\|_{\infty\to\infty},
+ \|Q\otimes\id_{M_r}\|_{1\to1}
+ \right\},
+\]
+where the endpoint norms use the operator norm and the matrix trace
+norm. Rescaling the trace does not change the norm of a map at either
+endpoint. Maps \(z\mapsto azb\) span all linear maps on a full matrix
+algebra, and each has amplified norm at most
+\(\|a\|_\infty\|b\|_\infty\). Thus the amplified norm is finite.
+It is submultiplicative and
+\(\|Q\otimes\id_{M_D}\|_{\amp}\le\|Q\|_{\amp}\).
+
+Let \(A=M_\ell\) with trace \(\omega=\lambda\Tr_\ell\), \(\lambda>0\),
+and put \(d=\dim_{\mathbb C}A=\ell^2\). A block \((A,t)\) has
+\(t^d=0\) and a cyclic vector \(v_0\) for which
+\((t^jv_0)_{0\le j<d}\) is a basis. Define
+\[
+ \begin{split}
+ \mathcal{I}(t)&=t^2\mathbb C[t],\\
+ \mathcal{I}_1(t)&=\{Q\in\mathcal{I}(t):\|Q\|_{\amp}\le1\},\\
+ L(t)&=\max\left\{1,\
+ \max_{\|\sum_{k=2}^{d-1}c_kt^k\|_{\amp}\le1}
+       \sum_{k=2}^{d-1}k|c_k|\right\}.
+ \end{split}
+\]
+Evaluation on \(v_0\) shows that the powers of \(t\) below degree \(d\)
+are linearly independent. Thus the coefficient maximum is finite,
+with the empty sum taken as zero, and \(\mathcal{I}_1(t)\) is compact.
+If \(f(z)=\sum_{k=2}^{d-1}c_kz^k\) represents an element of
+\(\mathcal{I}_1(t)\), then each \(f/z^j\), \(j=0,1,2\), has coefficient
+sum at most \(L(t)\). Telescoping the powers in a unital Banach algebra gives
+\begin{equation}\label{eq:polynomial}
+ \|(f/z^j)(X)-(f/z^j)(Y)\|\le L(t)\|X-Y\|
+ \qquad(\|X\|,\|Y\|\le1).
+\end{equation}
+
+\begin{lemma}[Matrix step]\label{lem:step}
+Let \((A,t)\) be a block and suppose \(0<\delta\le1/2\) and
+\(\|t\|_{\amp}\le1-\delta\). There are \(D\ge2d+1\) and a block
+\((A',S)\), where \(A'=A\otimes M_D\) has trace
+\(\omega'=\tfrac12(\omega\otimes\Tr_D)\), with
+\[
+ \|S-t\otimes\id_{M_D}\|_{\amp}\le\delta/12,\qquad
+ \|S\|_{\amp}\le1-11\delta/12.
+\]
+The end blocks are the corners of \(A'\) by \(1_A\otimes E_{00}\)
+and \(1_A\otimes E_{D-1,D-1}\), with extractions \(V^-\) and \(V^+\)
+into \(A\). They have the following properties.
+\begin{enumerate}
+ \item[\textup{(Split)}]
+ If \(B\) applies \(A_-,A_+\in\mathcal{I}_1(t)\) on the two end blocks
+ and is zero elsewhere, then some \(C\in\mathcal{I}_1(S)\) satisfies
+ \(\|C-B\|_{\amp}\le20L(t)\delta\).
+ \item[\textup{(Reach)}]
+ For the trace pairing \(\langle v,w\rangle_{\omega'}=\omega'(w^*v)\),
+ the constant \(\kappa\) in \eqref{eq:reach} below is positive.
+\end{enumerate}
+\end{lemma}
+
+The proof of Lemma~\ref{lem:step} occupies the rest of this section.
+
+\subsection{Padded multipliers}
+
+We need \(D\ge2d+1\) and symbols \(u_0,\ldots,u_{D-1}\) with
+\begin{equation}\label{eq:padding}
+ u_0=-1,\qquad u_{D-1}=1,\qquad
+ |u_i|\le\delta\quad(0<i<D-1),\qquad
+ \prod_{i=0}^{D-1}(1-u_i z)\equiv1\pmod{z^d}.
+\end{equation}
+Choose an integer \(\nu\ge(2/\delta)^{d-1}\) and let \(Q(z)\) be the
+truncation of \((1-z^2)^{-1/\nu}\) modulo \(z^d\). Its nonconstant
+coefficients have modulus at most \(1/\nu\), since the coefficient
+at \(z^{2k}\) in the binomial series is
+\[
+ \frac{(1/\nu)(1/\nu+1)\cdots(1/\nu+k-1)}{k!}\le\frac1\nu
+ \qquad(k\ge1).
+\]
+Put \(\rho=\deg Q\). If \(\rho>0\), every root of \(z^\rho Q(1/z)\)
+has modulus at most \(2\max_{1\le j\le\rho}|[z^j]Q|^{1/j}\). At any
+larger modulus the lower terms, divided by the leading term in modulus,
+sum to less than one by the geometric series bound. This root bound
+is at most \(2\nu^{-1/(d-1)}\le\delta\). Write
+\(Q(z)=\prod_{i=1}^{\rho}(1-r_i z)\), with an empty product for
+\(\rho=0\). Place \(\nu\) copies of each \(r_i\) between the two end
+symbols and add zeros to reach \(D\ge\max(2+\nu\rho,2d+1)\).
+The identity \((1-z^2)Q(z)^\nu\equiv1\pmod{z^d}\) proves
+\eqref{eq:padding}.
+
+\subsection{Construction and basis}
+
+Put \(m=D^2\), index the matrix units of \(M_D\) from \(0\) to \(D-1\),
+and write \(\mathsf E_{iD+j}=E_{ij}\). We refer to the coefficient
+of \(\mathsf E_b\) in a matrix-unit expansion as slot \(b\).
+The end extractions \(V^\pm\) return the \(A\)-valued coefficients
+of \(E_{00}\) and \(E_{D-1,D-1}\), respectively.
+
+Set \(x=t\otimes\id_{M_D}\). Let \(U\) act on the second factor by
+\(U(E_{ii})=u_i E_{ii}\) and \(U(E_{ij})=0\) for \(i\ne j\).
+Let \(H\) act there by \(H(\mathsf E_b)=\mathsf E_{b+1}\) for \(b<m-1\)
+and \(H(\mathsf E_{m-1})=0\). At all matrix amplifications, diagonal
+pinching is contractive in operator norm by compression and in trace norm
+by averaging unitary conjugations. Multiplication of each resulting block
+by a scalar of modulus at most one is contractive at both endpoints.
+Thus \(\|U\|_{\amp}\le1\), and setting both end symbols to zero gives
+a map of amplified norm at most \(\delta\). With
+\(J=\sum_{i=0}^{D-2}E_{i+1,i}\), the formula on the second factor is
+\[
+ H(Z)=ZJ^*+JZE_{D-1,0}.
+\]
+The first term advances the column. The second advances the row and
+resets the column when the current column is the last. It follows that
+\(\|H\|_{\amp}\le2\).
+
+Set \(y=xU+\delta H\). It commutes with \(x\) and satisfies
+\(\|y\|_{\amp}\le1+\delta\). Let \(\mu_b\) be the symbol of \(U\) on
+\(\mathsf E_b\), and let \(\mathcal V_b\) consist of vectors whose
+slots \(0,\ldots,b-1\) vanish. Then
+\((y-\mu_bx)\mathcal V_b\subseteq\mathcal V_{b+1}\), so, by
+commutation, \(\prod_{b=0}^{m-1}(y-\mu_bx)=0\).
+The elementary symmetric coefficients of orders \(1,\ldots,d-1\)
+in the \(\mu_b\)'s vanish by \eqref{eq:padding}, since the
+off-diagonal symbols are zero. All terms of order at least \(d\)
+in \(x\) vanish by \(x^d=0\). Hence \(y^m=0\).
+
+\begin{lemma}\label{lem:basis}
+Let \(v_0'=v_0\otimes\mathsf E_0\). The vectors
+\[
+ f_{a+db}=x^a y^b v_0',\qquad 0\le a<d,\quad 0\le b<m,
+\]
+form a basis of \(A'\). The vector \(f_{a+db}\) has no slot above
+\(b\), its slot \(b\) is \(\delta^b t^a v_0\), and
+\(V^-f_{a+db}=(-1)^b t^{a+b}v_0\).
+\end{lemma}
+
+\begin{proof}
+The diagonal action of \(xU\) preserves slots, and \(\delta H\)
+advances a slot by one. Thus the highest slot of \(y^bv_0'\) is \(b\),
+with coefficient \(\delta^b v_0\). Slot zero is \((-t)^b v_0\),
+since it receives only the preceding slot zero with symbol \(-1\).
+Applying \(x^a\) gives the formulas. In any linear relation, the
+largest \(b\) with a nonzero coefficient gives a relation among
+\((\delta^b t^a v_0)_{a<d}\) in slot \(b\), which is impossible.
+There are \(dm=\dim_{\mathbb C}A'\) vectors.
+\end{proof}
+
+Define \(K f_{d-1+db}=f_{d(b+1)}\) for \(0\le b<m-1\) and let
+\(K\) vanish on the other basis vectors. Choose \(\varepsilon>0\)
+with \(\|\varepsilon K\|_{\amp}\le\delta/12\) and set
+\(S=x+\varepsilon K\). In the displayed basis \(S\) is a weighted
+shift, with weight one inside each group of \(d\) vectors, weight
+\(\varepsilon\) between groups, and terminal value zero. Thus
+\((A',S)\) is a block with cyclic vector \(v_0'\). Advancing \(d\)
+places gives \(\varepsilon y\), including on the terminal group,
+where both maps vanish. In particular,
+\begin{equation}\label{eq:step}
+ S^d=\varepsilon y,\qquad
+ \|S-x\|_{\amp}\le\delta/12,\qquad
+ \|S\|_{\amp}\le1-11\delta/12 .
+\end{equation}
+
+\subsection{Split}
+
+Given \(A_\pm=a_\pm(t)\in\mathcal{I}_1(t)\), take their polynomial
+representatives of degree below \(d\), and put
+\(\alpha=(a_+-a_-)/2\), \(\beta=(a_++a_-)/2\).
+Both \(\alpha(t)\) and \(\beta(t)\) belong to \(\mathcal{I}_1(t)\).
+Let \(B\) apply \(A_-\) and \(A_+\) to the respective end blocks
+and return zero elsewhere. Pinching and the block-diagonal endpoint
+norms give \(\|B\|_{\amp}\le1\).
+
+Set \(G=y(\alpha/z)(S)+y^2(\beta/z^2)(S)\).
+By \eqref{eq:step}, \(G\in S^2\mathbb C[S]\).
+Replacing \(S\) by \(x\) and \(y\) by \(y_0=xU\) gives
+\(G_0=U\alpha(x)+U^2\beta(x)\). This equals \(B\) on the end
+blocks, vanishes on the off-diagonal blocks, and has amplified norm
+at most \(\delta+\delta^2\) on each remaining diagonal block.
+Thus \(\|G_0-B\|_{\amp}\le\delta+\delta^2\).
+
+We have \(\|y-y_0\|_{\amp}\le2\delta\), \(\|y_0\|_{\amp}\le1\),
+and \(\|y\|_{\amp}\le1+\delta\le2\). The identity
+\[
+ y^2-y_0^2=y(y-y_0)+(y-y_0)y_0
+\]
+gives \(\|y^2-y_0^2\|_{\amp}\le6\delta\).
+First replace \(S\) by \(x\) with \(y\) fixed, using
+\eqref{eq:polynomial}. Then replace \(y\) by \(y_0\), using the
+coefficient sum bounds at \(x\). This gives
+\[
+ \|G-G_0\|_{\amp}
+ \le (2+4)L(t)\delta/12+(2+6)L(t)\delta .
+\]
+Since \(\delta\le1/2\) and \(L(t)\ge1\),
+\(\|G-B\|_{\amp}\le10L(t)\delta\).
+Dividing \(G\) by \(\max(1,\|G\|_{\amp})\) changes it by at most
+\(\|G-B\|_{\amp}\). The resulting map satisfies
+\begin{equation}\label{eq:split}
+ C\in\mathcal{I}_1(S),\qquad \|C-B\|_{\amp}\le20L(t)\delta .
+\end{equation}
+This estimate is independent of \(D\).
+
+\subsection{Reach}
+
+For nonzero \(v\), let \(\ord(v)\) be the least index with nonzero
+coefficient in the basis of Lemma~\ref{lem:basis}.
+If \(V^-v\ne0\), some basis vector occurring in \(v\) has \(a+b<d\),
+and hence \(\ord(v)\le d(d-1)\). The vectors \(S^kv\) for
+\(2\le k<dm-\ord(v)\) span the basis tail beginning at \(\ord(v)+2\).
+Indeed, the shift formula gives successive leading indices through
+that tail, with nonzero leading coefficients.
+
+Set \(W=A\otimes\mathsf E_{m-1}\). It is contained in \(\ker(y-x)\),
+since the last symbol is one and \(H\) vanishes on \(\mathsf E_{m-1}\).
+The basis identifies \(A'\), with the actions of \(x,y\), with
+\(\mathbb C[X,Y]/(X^d,Y^m)\), with the actions of multiplication
+by \(X,Y\). Multiplication by \(Y-X\) has cokernel
+\(\mathbb C[X]/(X^d)\) since \(m\ge d\); its kernel therefore has
+dimension \(d\). The kernel contains the \(d\) independent vectors
+\[
+ X^a g\quad(0\le a<d),\qquad
+ g=\sum_{i=0}^{d-1}X^iY^{m-1-i}.
+\]
+In fact \((Y-X)g=Y^m-X^dY^{m-d}=0\) in the quotient, and the
+coefficients at \(Y^{m-1}\) give independence. Their images span
+\(W\), which has dimension \(d\). Each nonzero monomial in these
+vectors has basis index at least \(d(m-1)-(d-1)^2\).
+This is at least \(d(d-1)+2\) exactly when \(dm\ge2d^2-2d+3\),
+which follows from \(D\ge2d+1\) and \(m=D^2\). It follows that
+\(W\subseteq\operatorname{span}\{S^kv:k\ge2\}\) whenever \(V^-v\ne0\).
+
+If \(V^+w\ne0\), the vector \(z=(V^+w)\otimes\mathsf E_{m-1}\)
+belongs to \(W\) and satisfies
+\[
+ \langle z,w\rangle_{\omega'}=
+ \tfrac12\omega((V^+w)^*V^+w)>0.
+\]
+Thus if also \(V^-v\ne0\), some \(S^kv\) with \(k\ge2\) pairs
+nontrivially with \(w\). Scaling \(S^k\) to amplified norm at most
+one and multiplying by a unimodular scalar gives an element of
+\(\mathcal{I}_1(S)\) with strictly positive real pairing.
+
+Put \(h=\omega(1)\), \(h'=\omega'(1)\), and let
+\(c_1=5\max(1,h')\), \(c_2=1/(2\max(1,h))\). Define
+\begin{equation}\label{eq:reach}
+ \begin{split}
+ \Sigma&=\{(v,w)\in(A')^2:
+   \|v\|_{1,\omega'},\|w\|_{1,\omega'}\le2c_1,\ 
+   \|V^-v\|_{1,\omega},\|V^+w\|_{1,\omega}\ge c_2\},\\
+ \Phi(v,w)&=\max_{Q\in\mathcal{I}_1(S)}
+             \operatorname{Re}\langle Qv,w\rangle_{\omega'},\\
+ \kappa&=\min_{(v,w)\in\Sigma}\Phi(v,w).
+ \end{split}
+\end{equation}
+The set \(\Sigma\) is compact. It is nonempty, since vectors
+supported on their respective end blocks with extracted trace
+norms \(c_2\) have trace norms \(c_2/2\) in \(A'\).
+Compactness of \(\mathcal{I}_1(S)\) and joint continuity of the pairing
+give continuity of \(\Phi\). The preceding argument gives
+\(\Phi>0\) on \(\Sigma\), so \(\kappa>0\). This completes the
+proof of Lemma~\ref{lem:step}.
+
+\section{The semifinite corner tower}
+
+Start with \(A_0=\mathbb C\), \(\omega_0=\Tr_1\), and \(T_0=0\).
+At stage \(k\) write \(A_k=M_{\ell_k}\), \(d_k=\ell_k^2\),
+\(\omega_k=2^{-k}\Tr_{\ell_k}\), and \(h_k=\omega_k(1)\).
+Choose \(\delta_{k+1}>0\) according to the schedule
+\begin{equation}\label{eq:schedule}
+ \begin{array}{ll}
+ \mathrm{(C1)}&
+ \delta_{k+1}\le2^{-k-1},\qquad
+ \delta_{k+1}\le\delta_k/2\quad(k\ge1),\\[2pt]
+ \mathrm{(C2)}&
+ \gamma_k=20L(T_k)\delta_{k+1}
+ \le2^{-k-3}\min(1,\kappa_1,\ldots,\kappa_k),\\[2pt]
+ \mathrm{(C3)}&2d_k\delta_{k+1}\le2^{-kd_k}.
+ \end{array}
+\end{equation}
+The minimum at \(k=0\) is \(1\). All upper bounds are positive
+and fixed at the time of the choice. By \eqref{eq:step} and
+\(\mathrm{(C1)}\), \(\|T_k\|_{\amp}\le1-\delta_{k+1}\).
+Apply Lemma~\ref{lem:step} with \(t=T_k\) and \(\delta=\delta_{k+1}\)
+to obtain \(A_{k+1}=A_k\otimes M_{D_k}\), \(T_{k+1}=S\), and the
+Reach data \(\Sigma_{k+1},c_{1,k+1},c_{2,k+1},\kappa_{k+1}\).
+
+Write \(E^{(k)}_-=E^{(k)}_{00}\) and
+\(E^{(k)}_+=E^{(k)}_{D_k-1,D_k-1}\) for the end projections in the
+new factor at stage \(k\). Embed \(A_k\) into \(A_{k+1}\) by
+\begin{equation}\label{eq:embedding}
+ a\longmapsto a\otimes p_k,\qquad p_k=E^{(k)}_-+E^{(k)}_+ .
+\end{equation}
+The embedding preserves the trace because \(\Tr_{D_k}(p_k)=2\).
+
+\subsection{The von Neumann algebra}
+
+Let \(\mathcal A\) be the algebraic union under \eqref{eq:embedding},
+with compatible trace \(\omega\). Represent it by left multiplication
+on the Hilbert space completion for \(\|a\|_2^2=\omega(a^*a)\).
+Left and right multiplication by a finite-stage element are bounded
+by its operator norm at that stage. Let \(M\) be the strong closure
+and \(q_j\) the unit of \(A_j\) in this representation. Then
+\(q_j\uparrow1\) strongly because \(q_j\) eventually fixes each
+vector in \(\mathcal A\). For \(N\ge j\),
+\begin{equation}\label{eq:corner}
+ q_jA_Nq_j\simeq A_j\otimes\bigotimes_{k=j}^{N-1}M_2 .
+\end{equation}
+These unital matrix algebras have strong closure \(q_jMq_j\).
+
+The vector functional at \(q_j\) extends the trace on
+\eqref{eq:corner} to a finite normal trace on \(q_jMq_j\).
+Traciality passes by bounded strong-star approximation and
+multiplication on bounded sets. If \(X\in q_jMq_j\) kills the
+vector \(q_j\), it kills every \(q_j a\), \(a\in\mathcal A\),
+by commutation with right multiplication. These vectors are
+dense in the range of \(q_j\), and \(X\) vanishes on its
+orthogonal complement. This proves faithfulness. The corner
+traces agree on nested corners by normality and agreement
+on finite matrices. On \(M_+\) define
+\[
+ \omega(X)=\sup_j\omega(q_jXq_j).
+\]
+The terms increase by traciality in the finite corners, giving
+an additive normal faithful weight. For \(X\in M\), normality
+in each corner gives
+\(\omega(X^*X)=\sup_{i,j}\|q_iXq_j\|_2^2\).
+Traciality in a corner containing \(q_i,q_j\) gives the same
+supremum for \(\omega(XX^*)\). For \(X\ge0\) in \(M\), the
+elements \(X^{1/2}q_jX^{1/2}\) have finite trace and increase
+to \(X\). Thus \(\omega\) is faithful, normal, and semifinite.
+
+In each corner \(q_jMq_j\), the trace-preserving expectations
+onto the matrix algebras in \eqref{eq:corner} converge in \(L^2\)
+by bounded strong-star density. By bimodularity, they send any
+central element to a scalar multiple of \(q_j\). Thus the corner
+is a factor, and it is infinite dimensional by \eqref{eq:corner}.
+The increasing unital matrix algebras exhibit it as the
+hyperfinite \(\mathrm{II}_1\) factor. A central element of \(M\)
+compresses to compatible scalars on the \(q_j\), so \(M\) is a
+factor. It acts on a separable Hilbert space and
+\[
+ \omega(1)=\lim_j h_j,\qquad
+ h_j=\prod_{k<j}(D_k/2)\longrightarrow\infty .
+\]
+Hence \(M\) is of type \(\mathrm{II}_\infty\). The amplification
+of a nonzero finite corner of a separably acting
+\(\mathrm{II}_\infty\) factor by \(B(\ell^2)\) recovers the factor.
+Taking the corner \(q_0Mq_0\) therefore identifies \(M\) with
+\(R\bar\otimes B(\ell^2)\) and gives hyperfiniteness. The trace
+corresponds to the product trace up to a scalar, which has no
+effect on the operator bounds or transitivity.
+
+\subsection{Density, expectations, and interpolation}
+
+Write \(L^r(M)=L^r(M,\omega)\) and \(L^\infty(M)=M\).
+For \(1\le r<\infty\), spectral truncation and polar decomposition
+reduce \(L^r\)-approximation to bounded elements \(a\) of finite trace
+support. For such \(a\), normality and \(q_j\uparrow1\) give
+\((1-q_j)a\to0\) and \(a(1-q_j)\to0\) in \(L^2\). Using
+\[
+ a-q_jaq_j=(1-q_j)a+q_ja(1-q_j),
+\]
+we obtain compression convergence in \(L^r\) for \(r\ge2\) from
+\(L^2\) convergence and the uniform operator norm bound. For \(r<2\),
+the first term has the fixed finite right support of \(a\) as a
+support bound. For the second, use
+\(\|q_ja(1-q_j)\|_r\le\|a(1-q_j)\|_r\), and use the fixed finite
+left support of \(a\) for \(a(1-q_j)\). In either case a left or
+right support \(s\) gives
+\(\|b\|_r\le\omega(s)^{1/r-1/2}\|b\|_2\).
+In a fixed finite corner, bounded strong-star approximation by
+\eqref{eq:corner} gives \(L^2\)-approximation and hence
+\(L^r\)-approximation for every finite \(r\). Thus \(\mathcal A\)
+is dense in every \(L^r(M)\) with \(r<\infty\).
+
+Let \(P_j\) be compression by \(q_j\) followed by the
+trace-preserving expectation onto \(A_j\) in \(q_jMq_j\).
+The expectation is characterized by trace pairing with \(A_j\)
+and extends to \(L^1\). Both operations are contractive at the
+endpoints. For \(z\in A_N\), \(N\ge j\), testing against \(A_j\)
+shows that \(P_jz\) is the average of the \(2^{N-j}\) diagonal
+blocks selected by \eqref{eq:embedding}. For \(a\in A_j\) and
+\(z\in L^r(M)\), \(1\le r\le\infty\), trace duality gives
+\begin{equation}\label{eq:expectation-pairing}
+ \langle a,z\rangle=\langle a,P_jz\rangle,\qquad
+ \langle z,a\rangle=\langle P_jz,a\rangle,\qquad
+ \langle f,g\rangle=\omega(g^*f),
+\end{equation}
+using \(\omega_j\) on \(A_j\). We also use
+\begin{equation}\label{eq:expectation-corners}
+ P_NP_j=P_j\quad(j\le N),\qquad
+ q_iP_N(z)q_i=P_N(q_i zq_i)\quad(i\le N).
+\end{equation}
+The first identity holds because \(P_N\) fixes \(A_N\), and the
+second follows from \(A_N\)-bimodularity.
+
+For the tracial compatible couple \((M,L^1(M))\) in \(M+L^1(M)\),
+complex interpolation gives \([M,L^1(M)]_{1/p}=L^p(M)\)
+isometrically for \(1<p<\infty\) \cite{PisierXu}. Bounded endpoint
+maps that agree on \(M\cap L^1(M)\) induce a map \(Q\) on the sum,
+with
+\begin{equation}\label{eq:interpolation}
+ \|Q\|_{p\to p}\le
+ \|Q\|_{\infty\to\infty}^{1-1/p}\|Q\|_{1\to1}^{1/p}
+ \le\max(\|Q\|_{\infty\to\infty},\|Q\|_{1\to1}).
+\end{equation}
+The last bound includes the endpoints directly. The same theorem
+applies at the finite stages. In particular \(P_j\) is contractive
+on every \(L^r\), and \(P_jz\to z\) in \(L^r\) for \(r<\infty\)
+by density and eventual agreement on \(\mathcal A\).
+
+\subsection{Lifted maps}
+
+\begin{lemma}\label{lem:separation}
+The compressions \(z\mapsto q_i zq_i\) separate \(M+L^1(M)\).
+If \(z\in M+L^1(M)\) satisfies \(\omega(za)=0\) for every
+\(a\in\mathcal A\), then \(z=0\).
+\end{lemma}
+
+\begin{proof}
+Suppose all compressions of \(z=x+y\) vanish, with \(x\in M\)
+and \(y\in L^1(M)\). Then \(\|q_i xq_i\|_1\le\|y\|_1\).
+Strong-star convergence on a bounded set gives
+\(|q_i xq_i|\to|x|\) strongly by continuous functional calculus.
+For each fixed \(j\), normality of the finite-corner trace gives
+\[
+ \omega(q_j|x|q_j)
+ =\lim_i\omega(q_j|q_i xq_i|q_j)\le\|y\|_1.
+\]
+Taking the supremum gives \(x\in L^1(M)\). Now \(z\in L^1(M)\)
+and \(q_i zq_i\to z\) in \(L^1\), so \(z=0\).
+
+For the second assertion \(q_i zq_i\in L^1(q_iMq_i)\), since
+the corner has finite trace. For \(a\in q_iA_Nq_i\), \(N\ge i\),
+we have \(\omega((q_i zq_i)a)=\omega(za)=0\). The union of these
+matrix algebras is ultraweakly dense in the corner by bounded
+strong-star approximation. Normality of the pairing and trace
+duality give \(q_i zq_i=0\), so the first assertion applies.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+For every linear map \(Q\) on \(A_j\) there is a unique compatible
+pair \((\widehat Q_1,\widehat Q_\infty)\) with \(\widehat Q_1\)
+bounded on \(L^1(M)\) and \(\widehat Q_\infty\) bounded and normal
+on \(M\), acting on each \(A_N\), \(N\ge j\), by
+\[
+ Q_N=Q\otimes\id_{\bigotimes_{k=j}^{N-1}M_{D_k}}.
+\]
+The induced lift \(\widehat Q\) on \(L^1(M)+M\) is bounded by
+\(\|Q\|_{\amp}\) on each \(L^p(M)\), \(1\le p\le\infty\).
+At a fixed stage the lift is linear, unital, and multiplicative
+under composition. In particular \(\widehat{\pi(Q)}=\pi(\widehat Q)\)
+for every polynomial \(\pi\).
+\end{lemma}
+
+\begin{proof}
+Use the bilinear trace pairing \((x,b)\mapsto\omega(xb)\).
+Let \(Q^\sharp\) be the transpose characterized by
+\(\omega_j(Q(a)b)=\omega_j(aQ^\sharp(b))\).
+The transpose of \(Q_N\) for \(\omega_N\) is
+\(Q^\sharp_N=Q^\sharp\otimes\id_{\bigotimes_{k=j}^{N-1}M_{D_k}}\)
+by the product trace formula. Both families are compatible with
+\eqref{eq:embedding}, and
+\[
+ \|Q_N\|_{1\to1}\le\|Q\|_{\amp},\qquad
+ \|Q^\sharp_N\|_{1\to1}=\|Q_N\|_{\infty\to\infty}\le\|Q\|_{\amp}.
+\]
+By density they extend to bounded maps \(\widehat Q_1\) and \(B_1\)
+on \(L^1(M)\). Define \(\widehat Q_\infty=B_1^*\) under the
+bilinear trace identification \(M=(L^1(M))^*\). It is normal and
+has norm at most \(\|Q\|_{\amp}\).
+
+For \(a,b\in\mathcal A\), compute in \(A_N\) containing both
+elements, with \(N\ge j\). We have
+\(\omega(\widehat Q_\infty(a)b)=\omega(aQ^\sharp_N b)
+=\omega((Q_Na)b)\). Lemma~\ref{lem:separation} gives the asserted
+finite-stage formula. If \(a\in M\cap L^1(M)\), approximate \(a\)
+in \(L^1\) by elements of \(\mathcal A\). For \(b\in\mathcal A\),
+both \(b\) and \(B_1b\) are bounded. Passing to the limit gives
+\(\omega(\widehat Q_1(a)b)=\omega(aB_1b)
+=\omega(\widehat Q_\infty(a)b)\).
+Lemma~\ref{lem:separation} gives compatibility.
+
+Uniqueness follows from norm density on \(L^1\) and ultraweak density
+and normality on \(M\). Interpolation gives the bounds on intermediate
+spaces. Sums, compositions, and the identity have the asserted lifts
+because their endpoint maps have the respective finite-stage formulas,
+are compatible, and are normal at the \(M\) endpoint. Uniqueness
+therefore gives the polynomial identity as well.
+\end{proof}
+
+\subsection{The limit}
+
+Let \(\widehat T_j\) be the lift of \(T_j\). The lift of
+\(T_j\otimes\id_{M_{D_j}}\) from stage \(j+1\) equals \(\widehat T_j\)
+by uniqueness. By \eqref{eq:step} and Lemma~\ref{lem:lift},
+\(\|\widehat T_{j+1}-\widehat T_j\|_{p\to p}\le\delta_{j+1}/12\)
+on every \(L^p\), including both endpoints. The maps are contractions.
+Summing the differences by \(\mathrm{(C1)}\) gives
+\begin{equation}\label{eq:tower-limit}
+ T=\lim_j\widehat T_j,\qquad
+ \|T-\widehat T_j\|_{p\to p}\le\delta_{j+1}/6 .
+\end{equation}
+At the endpoints the limits agree on the intersection, since
+testing against \(\mathcal A\) passes to both limits and
+Lemma~\ref{lem:separation} applies. The induced contraction on the
+sum agrees with the operator norm limits on the intermediate spaces
+by \eqref{eq:interpolation}.
+
+By multiplicativity of the lift, \(\widehat T_j^{\,d_j}=0\).
+Telescoping the powers of the two contractions and using
+\(\mathrm{(C3)}\) gives
+\[
+ \|T^{d_j}\|_{p\to p}
+ \le d_j\delta_{j+1}/6
+ \le 2d_j\delta_{j+1}\le2^{-jd_j}.
+\]
+The spectral radius formula shows that \(T\) is quasinilpotent
+on every \(L^p(M)\), \(1\le p<\infty\).
+
+\section{Transitivity}
+
+Fix \(1\le p<\infty\), with conjugate exponent \(p'\), where
+\(p'=\infty\) when \(p=1\). Suppose \(Y\) is a nonzero proper
+closed invariant subspace. Take \(\xi\in Y\) and a nonzero
+Hahn--Banach annihilator of \(Y\), represented by
+\(\zeta\in L^{p'}(M)\) under trace duality. Normalize so that
+\(\|\xi\|_p=\|\zeta\|_{p'}=1\). Invariance gives
+\(\pi(T)\xi\in Y\) for every polynomial \(\pi\), hence
+\(\langle\pi(T)\xi,\zeta\rangle=0\). We will use only polynomials
+in \(z^2\mathbb C[z]\).
+
+\subsection{Fibers}
+
+For \(N\ge j\), let \(\Pi_{j,N}=\{-,+\}^{N-j}\) with its
+uniform probability measure and the empty path when \(N=j\).
+For \(s=(s_j,\ldots,s_{N-1})\), define the path projection and
+extraction by
+\[
+ e_s=\bigotimes_{k=j}^{N-1}E^{(k)}_{s_k},\qquad
+ (1_{A_j}\otimes e_s)z(1_{A_j}\otimes e_s)=(V^sz)\otimes e_s
+ \quad(z\in A_N).
+\]
+The empty tensor is \(1\), and the empty extraction is the identity.
+At refinement \(n\), the end extraction \(V^\sigma:A_{n+1}\to A_n\)
+for \(\sigma\in\{-,+\}\) is given by
+\[
+ (1_{A_n}\otimes E^{(n)}_\sigma)u(1_{A_n}\otimes E^{(n)}_\sigma)
+  =(V^\sigma u)\otimes E^{(n)}_\sigma .
+\]
+In particular, when \(j=n+1\), \(V^\sigma V^s\) extracts the
+path \((\sigma,s)\) from \(A_N\) to \(A_n\).
+
+The path projections are orthogonal, and pinching by them and
+their complement is contractive at the endpoints, hence on every
+\(L^r\) by interpolation. Each path block has trace
+\(2^{-(N-j)}\omega_j\) under the block identification. Dropping
+the complementary block gives
+\begin{equation}\label{eq:fiber-norm}
+ \mathbb E_s\|V^sz\|_{r,\omega_j}^r\le\|z\|_{r,\omega_N}^r
+ \quad(1\le r<\infty),\qquad
+ \max_s\|V^sz\|_\infty\le\|z\|_\infty .
+\end{equation}
+If \(B\) applies \(Q_s\) on each path block and is zero elsewhere, then
+\begin{equation}\label{eq:fiber-pairing}
+ \langle Bv,w\rangle_{\omega_N}
+ =\mathbb E_s\langle Q_s V^sv,V^sw\rangle_{\omega_j}.
+\end{equation}
+If all \(\|Q_s\|_{\amp}\le1\), then \(\|B\|_{\amp}\le1\) by pinching
+and the block-diagonal endpoint norms at every amplification.
+
+\begin{lemma}\label{lem:fiber-estimate}
+Let \(f\in L^r(M)\), \(1\le r\le\infty\), and let
+\(i\le n\), \(j=n+1\), \(N\ge j\). Put \(f_s=V^sP_Nf\) and
+\(\eta_n(f)=\|q_i(f-P_nf)q_i\|_1\). For either first sign \(\sigma\),
+\begin{equation}\label{eq:fiber-estimate}
+ \mathbb E_s\|q_i(V^\sigma f_s-P_nf)q_i\|_{1,\omega_n}
+ \le2\|q_i(P_Nf-P_nf)q_i\|_{1,\omega_N}
+ \le2\eta_n(f).
+\end{equation}
+Here \(q_i\) on the left is viewed in \(A_n\).
+\end{lemma}
+
+\begin{proof}
+The compression \(q_i f q_i\) belongs to \(L^1\) by H\"older
+in the finite corner, including for \(f\in M\).
+Pinch \(q_i(P_Nf-P_nf)q_i\) along the paths \((\sigma,s)\) and
+discard the complement. By \eqref{eq:embedding}, \(q_i\) and
+\(P_nf\) extract to their original values in \(A_n\), so the
+extracted block is \(q_i(V^\sigma f_s-P_nf)q_i\). Its trace
+weight relative to \(\omega_n\) is \(2^{-(N-n)}\), half the path
+weight in the average over \(\Pi_{j,N}\). Trace-norm contractivity
+of pinching proves the first inequality. By
+\eqref{eq:expectation-corners}, the compressed difference is
+\(P_N(q_i(f-P_nf)q_i)\), whose trace norm is at most \(\eta_n(f)\).
+\end{proof}
+
+Choose \(i\) so that \(a_f=\|q_i f q_i\|_1>0\) for both
+\(f=\xi,\zeta\). These witnesses belong to \(M+L^1(M)\) by
+spectral truncation, and Lemma~\ref{lem:separation} provides an
+index for each. Any larger index also works by nesting. For \(n\ge i\),
+\[
+ \eta_n(f)=\|q_i f q_i-P_n(q_i f q_i)\|_1\longrightarrow0
+\]
+by \eqref{eq:expectation-corners} and \(L^1\) convergence of \(P_n\).
+Prescribe sign \(-\) for \(\xi\) and \(+\) for \(\zeta\).
+For the step \(n\to j=n+1\), \eqref{eq:reach} uses \(h=h_n\) and
+\(h'=h_j\). Since \(h_n\ge1\), it gives \(c_{2,j}=1/(2h_n)\).
+Choose \(n\ge i\) large enough that \(\eta_n(f)\le a_f/80\) and
+\(c_{2,j}\le a_f/2\) for both witnesses, using \(h_n\to\infty\).
+
+For \(N\ge j\), Lemma~\ref{lem:fiber-estimate} and Markov's
+inequality bound the fraction of paths for which the compressed
+error exceeds \(a_f/4\) by \(8\eta_n(f)/a_f\le1/10\).
+On the other paths,
+\[
+ \|V^\sigma f_s\|_{1,\omega_n}\ge
+ \|q_i V^\sigma f_s q_i\|_{1,\omega_n}
+ \ge a_f-\eta_n(f)-a_f/4\ge c_{2,j}.
+\]
+For \(f\) with \(\|f\|_r=1\), H\"older's inequality,
+\eqref{eq:fiber-norm}, and contractivity of \(P_N\) give
+\(\mathbb E_s\|f_s\|_{1,\omega_j}\le h_j^{1-1/r}\), using the
+maximum bound for \(r=\infty\). Since
+\(h_j^{1-1/r}\le\max(1,h_j)\), the fraction of paths on which
+\(\|f_s\|_{1,\omega_j}>2c_{1,j}=10\max(1,h_j)\) is at most \(1/10\).
+Taking both tests for each witness gives
+\[
+ \mathbb P_s\bigl((V^sP_N\xi,V^sP_N\zeta)\in\Sigma_j\bigr)
+ \ge 3/5 \qquad(N\ge j).
+\]
+Fix \(\kappa=\kappa_j\) and choose \(N>j\) with
+\(\|\xi-P_N\xi\|_p\le\kappa/8\). The estimates for \(\zeta\)
+use \(L^1\) convergence on its finite compression, so they
+also cover \(\zeta\in M\) at \(p=1\).
+
+\subsection{Splitting and the final pairing}
+
+\begin{lemma}[Iterated splitting]\label{lem:iterated-split}
+For \(N\ge j\), suppose \(B\) acts on each path block
+\(s\in\Pi_{j,N}\) by a map \(Q_s\in\mathcal{I}_1(T_j)\) and is zero
+elsewhere. There is \(C\in\mathcal{I}_1(T_N)\) such that
+\[
+ \|C-B\|_{\amp}\le\sum_{k=j}^{N-1}\gamma_k .
+\]
+\end{lemma}
+
+\begin{proof}
+For \(N=j\) the single map belongs to \(\mathcal{I}_1(T_j)\).
+For \(N>j\), group paths by their last sign, at refinement \(N-1\).
+Each group prescribes a map of the same form in \(A_{N-1}\).
+By induction each has an approximant in \(\mathcal{I}_1(T_{N-1})\)
+with error at most \(\sum_{k=j}^{N-2}\gamma_k\). Inserting both
+approximants into the end blocks incurs the maximum of these errors
+as an upper bound by pinching and the block-diagonal endpoint norms.
+Applying \eqref{eq:split} at stage \(N-1\) adds at most
+\(\gamma_{N-1}\), as desired.
+\end{proof}
+
+Put \(v=P_N\xi\), \(w=P_N\zeta\). On each path where the extracted
+pair lies in \(\Sigma_j\), choose \(Q_s\in\mathcal{I}_1(T_j)\)
+with real pairing at least \(\kappa\), and use \(Q_s=0\) on
+the other paths. By \eqref{eq:fiber-pairing} the resulting block
+map \(B\) satisfies \(\operatorname{Re}\langle Bv,w\rangle_{\omega_N}
+\ge3\kappa/5\). Lemma~\ref{lem:iterated-split} and
+\(\mathrm{(C2)}\) give
+\begin{equation}\label{eq:iterated-split}
+ C\in\mathcal{I}_1(T_N),\qquad
+ \|C-B\|_{\amp}\le\sum_{k=j}^{N-1}\gamma_k\le2^{-j-2}\kappa .
+\end{equation}
+Here \(\kappa_j\) occurs in the minimum in \(\mathrm{(C2)}\) at
+each \(k\ge j\).
+
+Write \(C=\pi(T_N)\) with \(\pi\in z^2\mathbb C[z]\) of degree
+less than \(d_N\). Lemma~\ref{lem:lift} gives
+\(\pi(\widehat T_N)=\widehat C\), which is contractive on \(L^p\).
+Using \eqref{eq:expectation-pairing}, we have
+\[
+ \begin{split}
+ \langle\pi(T)\xi,\zeta\rangle
+ ={}&\langle Cv,w\rangle_{\omega_N}\\
+ &+\langle\pi(\widehat T_N)(\xi-P_N\xi),\zeta\rangle\\
+ &+\langle(\pi(T)-\pi(\widehat T_N))\xi,\zeta\rangle .
+ \end{split}
+\]
+By \eqref{eq:iterated-split}, \eqref{eq:interpolation}, and
+\(\|v\|_p,\|w\|_{p'}\le1\), the first term has real part at least
+\(3\kappa/5-2^{-j-2}\kappa\). The second term has modulus at most
+\(\kappa/8\). For the third term,
+\eqref{eq:polynomial} and \eqref{eq:tower-limit} give
+\[
+ \|\pi(T)-\pi(\widehat T_N)\|_{p\to p}
+ \le L(T_N)\delta_{N+1}/6
+ =\gamma_N/120\le2^{-N-3}\kappa/120 .
+\]
+The final inequality uses \(j\le N\), so \(\kappa_j=\kappa\) is
+in the minimum in \(\mathrm{(C2)}\) at index \(N\).
+Since \(j\ge1\) and \(N>j\), the real part of the total is
+strictly positive. This contradicts annihilation and completes
+the proof of Theorem~\ref{thm:main}.
+
+\section{Scope}
+
+The finite-trace spaces \(L^p(R)\) and the Schatten classes \(S_p\)
+remain open by this method for \(p\ne2\). At \(p=2\) both are
+separable infinite-dimensional Hilbert spaces, so transitivity
+transfers by unitary identification. For \(1<p<\infty\), \(p\ne2\),
+Sukochev's non-isomorphism theorem rules out transferring
+Theorem~\ref{thm:main} to \(L^p(R)\) by Banach-space similarity
+\cite{Sukochev}. The classification of Haagerup, Rosenthal, and
+Sukochev gives the wider Banach-space context for hyperfinite
+semifinite noncommutative \(L^p\) spaces \cite{HRS}. We are not
+aware of an earlier construction of a transitive operator on
+\(L^p(R\bar\otimes B(\ell^2))\) for \(p\ne2\).
+
+\section*{Acknowledgements}
+
+The method is that of Claude (Anthropic) \cite{Anthropic} and of
+\cite{Marshall}, which we follow closely. Any error in the
+adaptation is ours. The construction, the proofs and the numerical
+checks were developed with the assistance of AI models (Claude,
+Anthropic; Codex, OpenAI), and the manuscript was checked by two
+independent AI-assisted referee reads; the author has reviewed the
+final text and takes responsibility for it.
+
+\begin{thebibliography}{9}
+
+\bibitem{Anthropic}
+Claude (Anthropic), \emph{A counterexample to the invariant subspace problem on $\ell^2$}, 2 December 2026 (paper and Lean~4 formalisation; research artifact, repository \texttt{anthropics/formal-math}), \url{https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces}.
+
+\bibitem{Marshall}
+L.~Marshall, \emph{One operator without non-trivial closed invariant subspaces on every separable rearrangement-invariant space on $[0,1]$}, v3.0, 2 December 2026, \url{https://github.com/LeeMarshall1113/isp-lp-reflexive}.
+
+\bibitem{OpenAI}
+OpenAI, \emph{Invariant-projection counterexamples for every
+irrational rotation}, preprint, 27 September 2026, repository
+\texttt{openai/math}, \url{https://github.com/openai/math/tree/main/preprints/Invariant-projection-counterexamples-for-every-irrational-rotation-September-27-2026}.
+
+\bibitem{PisierXu}
+G.~Pisier and Q.~Xu, \emph{Non-commutative \(L^p\)-spaces},
+in \emph{Handbook of the Geometry of Banach Spaces}, Vol.~2,
+North-Holland, Amsterdam, 2003, pp.~1459--1517.
+
+\bibitem{Sukochev}
+F.~A. Sukochev, \emph{Non-isomorphism of \(L_p\)-spaces associated
+with finite and infinite von Neumann algebras},
+Proc. Amer. Math. Soc. \textbf{124} (1996).
+
+\bibitem{HRS}
+U.~Haagerup, H.~P. Rosenthal, and F.~A. Sukochev,
+\emph{Banach embedding properties of non-commutative \(L^p\)-spaces},
+Mem. Amer. Math. Soc. \textbf{163} (2003), no.~776.
+
+\end{thebibliography}
+\end{document}
